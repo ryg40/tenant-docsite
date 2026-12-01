@@ -1,0 +1,41 @@
+title = "tenant-docsite gitleaks config"
+
+# All default rules of gitleaks, and the tenant rules below.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tenant-gitea-token"
+description = "Gitea or Forgejo access token (40 hex) in a token context"
+regex = '''(?i)(?:gitea|forgejo)[\w.-]{0,20}(?:token|pat|key|secret)?\s*[:=]\s*["']?(?:token\s+)?([0-9a-f]{40})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["gitea", "forgejo"]
+
+[[rules]]
+id = "tenant-gitea-auth-header"
+description = "Gitea or Forgejo token in an Authorization header"
+regex = '''(?i)authorization:\s*token\s+([0-9a-f]{40})\b'''
+secretGroup = 1
+keywords = ["authorization"]
+
+[[rules]]
+id = "tenant-generic-token-assignment"
+description = "*_TOKEN=, *_KEY=, *_SECRET=, *_PASSWORD= with a real-looking value"
+regex = '''\b[A-Z][A-Z0-9_]*_(?:TOKEN|KEY|SECRET|PASSWORD|PASS|PAT)\s*[:=]\s*["']?([A-Za-z0-9_./+=:@-]{16,})["']?'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["_token", "_key", "_secret", "_password", "_pass", "_pat"]
+  [[rules.allowlists]]
+  regexTarget = "match"
+  regexes = [
+    '''\$\{?[A-Za-z_]''',
+    '''(?i)(changeme|placeholder|example|dummy|redacted|xxxxx|<[^>]+>)''',
+  ]
+
+# Placeholder values only, matched on content. No path allowlist: a path rule hides each finding of its file.
+# No pattern on the end of a match: a base64 secret ends with its "=" padding.
+[[allowlists]]
+description = "Placeholder values"
+regexTarget = "match"
+regexes = ['''(?i)(changeme|placeholder|dummy|<[^>]+>)''']

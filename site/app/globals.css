@@ -1,0 +1,290 @@
+/* The site style: three columns, callout boxes, and two lavender themes with liquid glass surfaces. Own code. */
+
+/* The theme variables. Other style files read them: keep each name.
+   Lavender Light is the default. Lavender Night follows the system setting, and the toggle overrides both. */
+:root {
+  --bg: #f5f1fc;
+  --bg-soft: #ece5f8;
+  --text: #221933;
+  --text-soft: #443858;
+  --muted: #504364;
+  --border: #ddd3ee;
+  --link: #5d33ad;
+  --accent: #7448d4;
+  --code-bg: #eee8fa;
+  --note-bg: #1f8a6e1f; --note-line: #23977a; --note-text: #115a48;
+  --pit-bg: #d29a1424; --pit-line: #c58b0c; --pit-text: #7a5200;
+  --dep-bg: #d1456a1c; --dep-line: #cf4a6e; --dep-text: #9a2446;
+  --deep-bg: #7448d41f; --deep-line: #7a52d8; --deep-text: #5530a8;
+  /* Added: the focus ring, lines inside glass, the filled button, and the form fields. */
+  --focus: #7448d4;
+  --hairline: #3a245c1f;
+  --accent-fill: #6a3fc8; --on-accent: #ffffff;
+  --input-bg: #ffffffb8;
+  /* Added: the glass. Each surface has a clear (translucent) and a solid (opaque fallback) value. */
+  --glass-clear: #fdfbff8f; --glass-solid: #faf7ff;
+  --glass-bar-clear: #f7f3fdc2; --glass-bar-solid: #f7f3fd;
+  --glass-code-clear: #e6def5eb; --glass-code-solid: #e7dff6;
+  /* The code well of a light theme: a firm edge and no sheen, so the well stands apart from the page. */
+  --code-line: #bfb0db; --code-sheen: none;
+  --edge-clear: #ffffffc7; --edge-firm: #8d80a3;
+  --glass-rim: #4a2f7a1f;
+  --sheen-color: #ffffffb8;
+  --shine: inset 0 1px 0 #ffffffe6;
+  --lift: 0 1px 1px #3c28560a, 0 18px 40px -22px #3c28566b;
+  --lift-sm: 0 1px 1px #3c28560a, 0 10px 26px -20px #3c285659;
+  --blur-on: blur(24px) saturate(180%);
+  /* The lavender glow behind the glass. */
+  --field:
+    radial-gradient(52vmax 44vmax at -4% -6%, #cdb5f6, transparent 68%),
+    radial-gradient(46vmax 40vmax at 104% 12%, #c2ccfa, transparent 66%),
+    radial-gradient(54vmax 44vmax at 92% 104%, #efc6eb, transparent 66%),
+    radial-gradient(40vmax 34vmax at 8% 100%, #d4c3fa, transparent 64%);
+
+  /* The surfaces read these. The fallbacks below swap them for the solid values. */
+  --glass: var(--glass-clear);
+  --glass-bar: var(--glass-bar-clear);
+  --glass-code: var(--glass-code-clear);
+  --glass-edge: var(--edge-clear);
+  --code-edge: var(--code-line);
+  --blur: var(--blur-on);
+  --sheen: linear-gradient(168deg, var(--sheen-color), transparent 46%);
+  --r-panel: 22px; --r-card: 18px; --r-in: 12px;
+  --gap: 14px;
+
+  --topbar-h: 56px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110d1c; --bg-soft: #1f1832; --text: #eee9fa; --text-soft: #cbc2e0; --muted: #b1a7c9;
+    --border: #322946; --link: #c3abff; --accent: #a88bff; --code-bg: #1e1830;
+    --note-bg: #3fcf9f1f; --note-line: #4fd0a5; --note-text: #95e7c9;
+    --pit-bg: #e3b04b1f; --pit-line: #e3b04b; --pit-text: #f4d48e;
+    --dep-bg: #f2789424; --dep-line: #f27894; --dep-text: #f9adbd;
+    --deep-bg: #a88bff24; --deep-line: #a88bff; --deep-text: #d8cbff;
+    --focus: #b9a0ff; --hairline: #ffffff17; --accent-fill: #b49aff; --on-accent: #160f29; --input-bg: #0000002e;
+    --glass-clear: #251d3d85; --glass-solid: #1f1834;
+    --glass-bar-clear: #140f22c2; --glass-bar-solid: #151024;
+    --glass-code-clear: #0d0a17b8; --glass-code-solid: #0f0b1a;
+    --code-line: var(--edge-clear); --code-sheen: var(--sheen);
+    --edge-clear: #ffffff1f; --edge-firm: #8a7fa3;
+    --glass-rim: #00000080; --sheen-color: #ffffff12; --shine: inset 0 1px 0 #ffffff1c;
+    --lift: 0 1px 1px #0000004d, 0 22px 48px -24px #000000b3;
+    --lift-sm: 0 1px 1px #0000004d, 0 12px 28px -20px #000000a6;
+    --blur-on: blur(24px) saturate(150%);
+    --field:
+      radial-gradient(60vmax 50vmax at -4% -6%, #3b2575d9, transparent 68%),
+      radial-gradient(52vmax 44vmax at 104% 12%, #1e2a6bcc, transparent 66%),
+      radial-gradient(60vmax 48vmax at 92% 104%, #4a1e5cbf, transparent 66%),
+      radial-gradient(46vmax 40vmax at 8% 100%, #2a1d5ab3, transparent 64%),
+      radial-gradient(70vmax 46vmax at 50% 38%, #2a1f4a73, transparent 72%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110d1c; --bg-soft: #1f1832; --text: #eee9fa; --text-soft: #cbc2e0; --muted: #b1a7c9;
+  --border: #322946; --link: #c3abff; --accent: #a88bff; --code-bg: #1e1830;
+  --note-bg: #3fcf9f1f; --note-line: #4fd0a5; --note-text: #95e7c9;
+  --pit-bg: #e3b04b1f; --pit-line: #e3b04b; --pit-text: #f4d48e;
+  --dep-bg: #f2789424; --dep-line: #f27894; --dep-text: #f9adbd;
+  --deep-bg: #a88bff24; --deep-line: #a88bff; --deep-text: #d8cbff;
+  --focus: #b9a0ff; --hairline: #ffffff17; --accent-fill: #b49aff; --on-accent: #160f29; --input-bg: #0000002e;
+  --glass-clear: #251d3d85; --glass-solid: #1f1834;
+  --glass-bar-clear: #140f22c2; --glass-bar-solid: #151024;
+  --glass-code-clear: #0d0a17b8; --glass-code-solid: #0f0b1a;
+  --code-line: var(--edge-clear); --code-sheen: var(--sheen);
+  --edge-clear: #ffffff1f; --edge-firm: #8a7fa3;
+  --glass-rim: #00000080; --sheen-color: #ffffff12; --shine: inset 0 1px 0 #ffffff1c;
+  --lift: 0 1px 1px #0000004d, 0 22px 48px -24px #000000b3;
+  --lift-sm: 0 1px 1px #0000004d, 0 12px 28px -20px #000000a6;
+  --blur-on: blur(24px) saturate(150%);
+  --field:
+    radial-gradient(60vmax 50vmax at -4% -6%, #3b2575d9, transparent 68%),
+    radial-gradient(52vmax 44vmax at 104% 12%, #1e2a6bcc, transparent 66%),
+    radial-gradient(60vmax 48vmax at 92% 104%, #4a1e5cbf, transparent 66%),
+    radial-gradient(46vmax 40vmax at 8% 100%, #2a1d5ab3, transparent 64%),
+    radial-gradient(70vmax 46vmax at 50% 38%, #2a1f4a73, transparent 72%);
+  color-scheme: dark;
+}
+/* The opaque fallback: a browser without backdrop-filter, or a user who asks for less transparency or more contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: var(--glass-solid); --glass-bar: var(--glass-bar-solid); --glass-code: var(--glass-code-solid); --blur: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--glass-solid); --glass-bar: var(--glass-bar-solid); --glass-code: var(--glass-code-solid); --blur: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --glass: var(--glass-solid); --glass-bar: var(--glass-bar-solid); --glass-code: var(--glass-code-solid); --blur: none;
+    --glass-edge: var(--edge-firm); --code-edge: var(--edge-firm); --sheen: none; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--topbar-h) + 16px); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.75; }
+/* The glow sits behind the page and does not scroll, so the glass surfaces always have it as a backdrop. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--field); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Glass: a translucent surface, backdrop blur and saturation, a fine light edge, a specular top line and a soft shadow. */
+.sidebar, .toc, .table-wrap, .pager-card, .frame-bar, .theme-toggle, button {
+  background: var(--sheen), var(--glass);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shine), var(--lift);
+}
+
+/* The header: app/topbar.css holds its styles. The theme toggle sits in it. */
+.theme-toggle { flex: none; color: var(--text-soft); cursor: pointer; padding: 0; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; box-shadow: var(--shine), var(--lift-sm); }
+.theme-toggle:hover { color: var(--link); }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: inline; }
+}
+
+/* Three columns. The sidebar and the table of contents float as glass panels beside the text. */
+.docs-shell { display: grid; grid-template-columns: 280px minmax(0, 1fr) 248px; min-height: calc(100vh - var(--topbar-h)); }
+.content { padding: 2.5rem 3rem 4rem; max-width: 860px; width: 100%; margin: 0 auto; }
+.toc { position: sticky; top: calc(var(--topbar-h) + var(--gap)); align-self: start; margin: var(--gap) var(--gap) 0 0;
+  max-height: calc(100vh - var(--topbar-h) - 2 * var(--gap)); overflow-y: auto; padding: 1.1rem 0.9rem 1.2rem; border-radius: var(--r-panel); font-size: 0.88rem; }
+.toc:empty { display: none; }
+.toc-heading { font-weight: 650; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+.toc ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--hairline); }
+.toc li a { display: block; color: var(--text-soft); padding: 0.2rem 0.75rem; line-height: 1.4; }
+.toc li a:hover { color: var(--link); }
+.toc li.toc-3 a { padding-left: 1.6rem; }
+.sidebar, .toc { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 35%, transparent) transparent; }
+@media (max-width: 1180px) { .docs-shell { grid-template-columns: 260px minmax(0, 1fr); } .toc { display: none; } }
+@media (max-width: 800px) {
+  .docs-shell { grid-template-columns: minmax(0, 1fr); }
+  .content { padding: 1.5rem 1.1rem 3rem; }
+}
+
+/* Page text */
+.prose h1, .prose h2, .prose h3, .home h1, .app-page h1 { font-family: var(--font-display); letter-spacing: -0.015em; }
+.prose h1 { font-size: 2.6rem; line-height: 1.2; margin: 0 0 1.25rem; letter-spacing: -0.02em; }
+.prose h2 { font-size: 1.85rem; line-height: 1.3; margin: 2.75rem 0 1rem; }
+.prose h3 { font-size: 1.4rem; line-height: 1.35; margin: 2rem 0 0.75rem; }
+.prose h4 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1rem; }
+.prose li { margin: 0.25rem 0; }
+.prose li::marker { color: var(--accent); }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+/* A link in running text keeps a soft underline, so color is not its only sign. */
+.prose a, .lead a, .home p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent); }
+.prose a:hover, .lead a:hover, .home p a:hover { text-decoration-color: currentColor; }
+.prose :is(h1, h2, h3, h4) a { text-decoration: none; }
+.prose :is(h1, h2, h3, h4) a:hover { text-decoration: underline; }
+.prose :not(pre) > code { background: var(--code-bg); padding: 0.1em 0.38em; border-radius: 7px; border: 1px solid var(--hairline); }
+/* A code block is a glass well with the shine of the panels. Its edge and sheen are code tokens: a light theme gives a firm edge and no sheen. */
+.prose pre { background: var(--code-sheen), var(--glass-code); border: 1px solid var(--code-edge); box-shadow: var(--shine), var(--lift-sm);
+  padding: 1rem 1.25rem; border-radius: var(--r-card); overflow-x: auto; line-height: 1.6; }
+.prose table { border-collapse: separate; border-spacing: 0; width: max-content; max-width: 100%; margin: 0 0 1.25rem; font-size: 0.93rem;
+  display: block; overflow-x: auto; background: var(--sheen), var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--r-card); box-shadow: var(--shine), var(--lift-sm); }
+.prose th, .prose td { border-bottom: 1px solid var(--hairline); padding: 0.55rem 0.9rem; text-align: left; vertical-align: top; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose th { background: color-mix(in srgb, var(--accent) 9%, transparent); font-weight: 650; }
+.prose blockquote { margin: 0 0 1.25rem; padding: 0.25rem 1.25rem; border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--text-soft); }
+.prose img { max-width: 100%; }
+.eyebrow { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+/* Callout boxes: tinted glass with a color line on the left. Each kind sets its three tones. */
+.callout { --tone: var(--note-line); --tone-bg: var(--note-bg); --tone-text: var(--note-text);
+  margin: 1.75rem 0; padding: 1rem 1.25rem 0.25rem 1.45rem; border-radius: var(--r-card);
+  border: 1px solid color-mix(in srgb, var(--tone) 26%, var(--glass-edge));
+  background: linear-gradient(100deg, var(--tone-bg), transparent 80%), var(--sheen), var(--glass);
+  box-shadow: inset 3px 0 0 var(--tone), var(--shine), var(--lift-sm); }
+.callout-title { font-weight: 700; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.55rem; color: var(--tone-text); }
+.callout-title::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 20%, transparent); }
+.callout.pitfall { --tone: var(--pit-line); --tone-bg: var(--pit-bg); --tone-text: var(--pit-text); }
+.callout.deprecated { --tone: var(--dep-line); --tone-bg: var(--dep-bg); --tone-text: var(--dep-text); }
+details.callout { --tone: var(--deep-line); --tone-bg: var(--deep-bg); --tone-text: var(--deep-text); padding-bottom: 1rem; }
+details.callout > summary { cursor: pointer; font-weight: 700; list-style: none; }
+details.callout > summary::-webkit-details-marker { display: none; }
+details.callout > summary::before { display: block; font-size: 0.85rem; font-weight: 650; color: var(--deep-text); }
+details.callout > summary::after { content: "Show details"; display: inline-block; margin-left: 0.75rem; font-size: 0.8rem; font-weight: 600; color: var(--deep-text);
+  border: 1px solid color-mix(in srgb, var(--deep-line) 45%, transparent); border-radius: 999px; padding: 0 0.65rem;
+  background: color-mix(in srgb, var(--deep-line) 10%, transparent); box-shadow: var(--shine); }
+details.callout > summary:hover::after { background: color-mix(in srgb, var(--deep-line) 18%, transparent); }
+details.callout[open] > summary::after { content: "Hide details"; }
+details.callout[open] > summary { margin-bottom: 0.75rem; }
+details.deepdive > summary::before { content: "Deep Dive"; }
+details.hint > summary::before { content: "Hint"; }
+details.solution > summary::before { content: "Solution"; }
+
+/* Blog: each entry of the index is one glass card, made of the heading and the two paragraphs below it. */
+.layout-blog-index .prose h3 { margin: 1.5rem 0 0; padding: 1.25rem 1.25rem 0; border: 1px solid var(--glass-edge); border-bottom: 0;
+  border-radius: var(--r-card) var(--r-card) 0 0; font-size: 1.25rem; background: var(--sheen), var(--glass); box-shadow: var(--shine); }
+.layout-blog-index .prose h3 + p { margin: 0; padding: 0 1.25rem; color: var(--muted); font-size: 0.9rem; background: var(--glass);
+  border-left: 1px solid var(--glass-edge); border-right: 1px solid var(--glass-edge); }
+.layout-blog-index .prose h3 + p + p { margin: 0 0 1rem; padding: 0.5rem 1.25rem 1.25rem; background: var(--glass);
+  border: 1px solid var(--glass-edge); border-top: 0; border-radius: 0 0 var(--r-card) var(--r-card); box-shadow: var(--lift-sm); }
+.layout-blog-post .prose h1 + p { color: var(--muted); font-size: 0.95rem; }
+
+/* Previous and next */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
+.pager-card { display: flex; flex-direction: column; padding: 0.9rem 1.2rem; border-radius: var(--r-card); box-shadow: var(--shine), var(--lift-sm); }
+.pager-card:hover { background: linear-gradient(0deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent), var(--sheen), var(--glass); text-decoration: none; }
+.pager-card.next { text-align: right; grid-column: 2; }
+/* The date of the last update, at the bottom of a docs page. */
+.page-updated { margin: 2rem 0 0; font-size: 0.84rem; color: var(--muted); }
+.pager-label { font-size: 0.8rem; color: var(--muted); }
+.pager-title { font-weight: 600; }
+
+/* App pages */
+.home, .app-page { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.home h1 { font-size: 3rem; line-height: 1.1; margin: 1rem 0 0.75rem; letter-spacing: -0.025em; }
+.app-page h1 { font-size: 2.2rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+.lead { color: var(--text-soft); max-width: 70ch; }
+.lead code { background: var(--code-bg); padding: 0.1em 0.38em; border-radius: 7px; border: 1px solid var(--hairline); }
+/* The registry: the table sits on one glass panel. */
+.table-wrap { overflow-x: auto; margin-top: 1.5rem; padding: 0.5rem 1rem 1.1rem; border-radius: var(--r-panel); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.data-table th { text-align: left; font-size: 0.85rem; font-weight: 650; color: var(--muted); padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--hairline); }
+.data-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
+.data-table tr.dirty td { background: color-mix(in srgb, var(--pit-line) 12%, transparent); }
+.data-table input { width: 100%; font: inherit; color: var(--text); background: var(--input-bg); border: 1px solid var(--edge-firm);
+  border-radius: 10px; padding: 0.35rem 0.6rem; }
+.data-table input:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+.data-table .muted { color: var(--muted); white-space: nowrap; font-family: var(--mono); font-size: 0.82rem; }
+.data-table .actions { white-space: nowrap; }
+.data-table .actions > * + * { margin-left: 0.6rem; }
+button { font: inherit; cursor: pointer; border-radius: 999px; color: var(--text); padding: 0.3rem 0.95rem; box-shadow: var(--shine), var(--lift-sm); }
+button:hover:not(:disabled) { background: linear-gradient(0deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent), var(--sheen), var(--glass); }
+button:disabled { opacity: 0.5; cursor: default; }
+/* A row with a change: its Save button is the one filled button. */
+.data-table tr.dirty button:not(:disabled) { color: var(--on-accent); border-color: transparent;
+  background: linear-gradient(168deg, #ffffff40, transparent 55%), var(--accent-fill); }
+.add-row { margin-top: 1rem; }
+.row-status { font-size: 0.82rem; color: var(--muted); }
+
+/* The OpenKnowledge page: a bar with a new-tab link, then the iframe fills the rest of the window. */
+.frame-page { display: flex; flex-direction: column; height: calc(100vh - var(--topbar-h)); }
+.frame-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 1.25rem; margin: 0.6rem var(--gap);
+  border-radius: 999px; font-size: 0.88rem; color: var(--muted); box-shadow: var(--shine), var(--lift-sm); }
+.frame-view { flex: 1; width: 100%; border: 0; background: var(--bg); }
+
+/* Motion. A hover fades its fill. The theme toggle reveals the new theme as a circle that grows from the toggle. */
+@media (prefers-reduced-motion: no-preference) {
+  .topnav a, .sidebar a, .toc li a, .pager-card, button, .theme-toggle { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: theme-reveal 560ms cubic-bezier(0.22, 0.8, 0.24, 1); }
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0)); }
+  to { clip-path: circle(150vmax at var(--reveal-x, 100%) var(--reveal-y, 0)); }
+}

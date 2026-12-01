@@ -1,0 +1,134 @@
+/* The Torch palette: Torch Light and Torch Dark. Own code. A teal and yellow palette.
+   The root attribute data-palette="torch" turns it on. Each rule of this file applies only under it, so Lavender stays as it is.
+   The light/dark axis stays on data-theme, as in globals.css: Torch Light is the default, Torch Dark follows the system
+   setting, and the toggle overrides both. Each token that Torch Light sets, Torch Dark sets again.
+   Rules of the palette: the teal #06748C is a fill and a link colour on light grounds only. Torch Dark text and links use
+   #5cc6dc. The yellow #FFD000 is an accent, never a text colour: it marks the current page in the sidebar and the Pitfall box. */
+
+/* Torch Light: charcoal text, teal links and buttons, pale aqua ground and glass, navy details, a glow of aqua and pale yellow. */
+:root[data-palette="torch"] {
+  --bg: #f2fcfc; --bg-soft: #e8f5f6; --text: #343741; --text-soft: #3f434d; --muted: #4d515c;
+  --border: #d9e8ea; --link: #06748c; --accent: #06748c; --code-bg: #e3f2f4;
+  --note-bg: #06748c14; --note-line: #06748c; --note-text: #05586b;
+  --pit-bg: #ffd0001a; --pit-line: #ffd000; --pit-text: #6b5300;
+  --dep-bg: #e0566a17; --dep-line: #e0566a; --dep-text: #ac2239;
+  --deep-bg: #1a14460f; --deep-line: #1a1446; --deep-text: #1a1446;
+  --focus: #06748c; --hairline: #1a14461f; --accent-fill: #06748c; --on-accent: #ffffff;
+  --input-bg: #ffffffb8;
+  --glass-clear: #fbfefe9e; --glass-solid: #f9fefe;
+  --glass-bar-clear: #f2fcfcc7; --glass-bar-solid: #f2fcfc;
+  --glass-code-clear: #d7e9edeb; --glass-code-solid: #d9eaee;
+  --code-line: #a2c2c8; --code-sheen: none;
+  --edge-clear: #ffffffc7; --edge-firm: #6f8a8f;
+  --glass-rim: #1a144624;
+  --sheen-color: #ffffffb8;
+  --shine: inset 0 1px 0 #ffffffe6;
+  --lift: 0 1px 1px #1a14460a, 0 18px 40px -22px #1a144659;
+  --lift-sm: 0 1px 1px #1a14460a, 0 10px 26px -20px #1a14464d;
+  --blur-on: blur(24px) saturate(160%);
+  --field:
+    radial-gradient(52vmax 44vmax at -4% -6%, #d6f1f4, transparent 68%),
+    radial-gradient(46vmax 40vmax at 104% 12%, #fff2b3, transparent 66%),
+    radial-gradient(54vmax 44vmax at 92% 104%, #d9eef1, transparent 66%),
+    radial-gradient(40vmax 34vmax at 8% 100%, #fff6cc, transparent 64%);
+  /* The terminal screen stays dark. Its gray is cool, not violet. */
+  --term-bg: #14161d; --term-bg-top: #44485a; --t-prompt: #5cc6dc;
+  --term-frame: color-mix(in srgb, var(--bg-soft) 84%, var(--accent) 6%);
+  --term-shadow: 0 1px 2px rgb(26 20 70 / 0.08), 0 8px 24px -8px rgb(26 20 70 / 0.22);
+  --torch-shade: #1a144640;
+  /* The link colour of a tinted state (an active pill, the current page, a selected result): a darker teal, 4.5:1 or more on the tint. */
+  --link-on-tint: #055f73;
+  color-scheme: light;
+}
+
+/* Torch Dark: the palette on the navy band. Pale aqua text, light teal links (#5cc6dc), teal button fills, a navy glow. */
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="torch"]:not([data-theme="light"]) {
+    --bg: #1a1446; --bg-soft: #221b55; --text: #f2fcfc; --text-soft: #d9e8ea; --muted: #a9b6c9;
+    --border: #3b3478; --link: #5cc6dc; --accent: #5cc6dc; --code-bg: #2a2363;
+    --note-bg: #5cc6dc1f; --note-line: #5cc6dc; --note-text: #a9e6f0;
+    --pit-bg: #ffd0001a; --pit-line: #ffd000; --pit-text: #ffe066;
+    --dep-bg: #ff7a8a1f; --dep-line: #ff7a8a; --dep-text: #ffadb7;
+    --deep-bg: #d9e8ea14; --deep-line: #d9e8ea; --deep-text: #d9e8ea;
+    --focus: #5cc6dc; --hairline: #ffffff17; --accent-fill: #06748c; --on-accent: #ffffff;
+    --input-bg: #0000002e;
+    --glass-clear: #241d5a8c; --glass-solid: #221b55;
+    --glass-bar-clear: #150f3ec7; --glass-bar-solid: #160f3f;
+    --glass-code-clear: #0c0924bd; --glass-code-solid: #0e0a2a;
+    --code-line: var(--edge-clear); --code-sheen: var(--sheen);
+    --edge-clear: #ffffff1f; --edge-firm: #7a7fa0;
+    --glass-rim: #00000080;
+    --sheen-color: #ffffff12;
+    --shine: inset 0 1px 0 #ffffff1c;
+    --lift: 0 1px 1px #0000004d, 0 22px 48px -24px #000000b3;
+    --lift-sm: 0 1px 1px #0000004d, 0 12px 28px -20px #000000a6;
+    /* A low saturation: a high one turns the navy to violet. */
+    --blur-on: blur(24px) saturate(115%);
+    --field:
+      radial-gradient(60vmax 50vmax at -4% -6%, #0f3756d9, transparent 68%),
+      radial-gradient(52vmax 44vmax at 104% 12%, #2b2472cc, transparent 66%),
+      radial-gradient(60vmax 48vmax at 92% 104%, #0f3756bf, transparent 66%),
+      radial-gradient(46vmax 40vmax at 8% 100%, #2b2472b3, transparent 64%),
+      radial-gradient(70vmax 46vmax at 50% 38%, #100c2e73, transparent 72%);
+    --term-bg: #12141a; --term-bg-top: #44485a; --t-prompt: #5cc6dc;
+    --term-frame: color-mix(in srgb, var(--bg-soft) 90%, var(--accent) 6%);
+    --term-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -10px rgb(0 0 0 / 0.6);
+    --torch-shade: #00000059;
+    --link-on-tint: #5cc6dc;
+    color-scheme: dark;
+  }
+}
+:root[data-palette="torch"][data-theme="dark"] {
+  --bg: #1a1446; --bg-soft: #221b55; --text: #f2fcfc; --text-soft: #d9e8ea; --muted: #a9b6c9;
+  --border: #3b3478; --link: #5cc6dc; --accent: #5cc6dc; --code-bg: #2a2363;
+  --note-bg: #5cc6dc1f; --note-line: #5cc6dc; --note-text: #a9e6f0;
+  --pit-bg: #ffd0001a; --pit-line: #ffd000; --pit-text: #ffe066;
+  --dep-bg: #ff7a8a1f; --dep-line: #ff7a8a; --dep-text: #ffadb7;
+  --deep-bg: #d9e8ea14; --deep-line: #d9e8ea; --deep-text: #d9e8ea;
+  --focus: #5cc6dc; --hairline: #ffffff17; --accent-fill: #06748c; --on-accent: #ffffff;
+  --input-bg: #0000002e;
+  --glass-clear: #241d5a8c; --glass-solid: #221b55;
+  --glass-bar-clear: #150f3ec7; --glass-bar-solid: #160f3f;
+  --glass-code-clear: #0c0924bd; --glass-code-solid: #0e0a2a;
+  --code-line: var(--edge-clear); --code-sheen: var(--sheen);
+  --edge-clear: #ffffff1f; --edge-firm: #7a7fa0;
+  --glass-rim: #00000080;
+  --sheen-color: #ffffff12;
+  --shine: inset 0 1px 0 #ffffff1c;
+  --lift: 0 1px 1px #0000004d, 0 22px 48px -24px #000000b3;
+  --lift-sm: 0 1px 1px #0000004d, 0 12px 28px -20px #000000a6;
+  --blur-on: blur(24px) saturate(115%);
+  --field:
+    radial-gradient(60vmax 50vmax at -4% -6%, #0f3756d9, transparent 68%),
+    radial-gradient(52vmax 44vmax at 104% 12%, #2b2472cc, transparent 66%),
+    radial-gradient(60vmax 48vmax at 92% 104%, #0f3756bf, transparent 66%),
+    radial-gradient(46vmax 40vmax at 8% 100%, #2b2472b3, transparent 64%),
+    radial-gradient(70vmax 46vmax at 50% 38%, #100c2e73, transparent 72%);
+  --term-bg: #12141a; --term-bg-top: #44485a; --t-prompt: #5cc6dc;
+  --term-frame: color-mix(in srgb, var(--bg-soft) 90%, var(--accent) 6%);
+  --term-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -10px rgb(0 0 0 / 0.6);
+  --torch-shade: #00000059;
+  --link-on-tint: #5cc6dc;
+  color-scheme: dark;
+}
+
+/* Fixed colours of the other style files that clash with Torch. */
+/* The project beads: a navy shade, not a violet one. The TDS mark of the header is an SVG in the accent colour: it has no shade. */
+:root[data-palette="torch"] .home-card-bead { box-shadow: inset 0 -1px 2px var(--torch-shade), 0 2px 6px -2px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* A tinted state that shows the link colour. On a 14 % teal tint, the link teal #06748C is 4.27:1 or less in Torch Light,
+   so the text takes --link-on-tint (5.4:1 or more). Torch Dark keeps #5cc6dc. */
+:root[data-palette="torch"] :is(.topnav a.active, .sidebar a.current, .home-card-sections a, .pager-card:hover,
+  .search-button:hover, .theme-toggle:hover, .search-item[data-selected="true"] .search-heading) { color: var(--link-on-tint); }
+/* The chosen line of the open picker list (picker.css). Two rules, so that a browser without ::checkmark keeps the first. */
+@supports (appearance: base-select) {
+  :root[data-palette="torch"] .palette-select option:checked { color: var(--link-on-tint); }
+  :root[data-palette="torch"] .palette-select option::checkmark { color: var(--link-on-tint); }
+}
+
+/* The yellow accent: the edge of the current page in the sidebar. The Pitfall box takes it through --pit-line. */
+:root[data-palette="torch"] .sidebar a.current { box-shadow: inset 3px 0 0 #ffd000, var(--shine); }
+
+/* A filled button: the hover teal of the palette. White text on it is 3.84:1, a known limit of the hover state only. */
+:root[data-palette="torch"] .data-table tr.dirty button:hover:not(:disabled) {
+  background: linear-gradient(168deg, #ffffff40, transparent 55%), #078eab; }

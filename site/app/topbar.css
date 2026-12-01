@@ -1,0 +1,91 @@
+/* The header (components/TopBar.tsx). It reads the tokens of globals.css.
+   Row 1 holds the logo, the sites, search and the theme toggle. Row 2 shows on docs pages: the current site and its sections. */
+
+:root { --topbar-row-h: 56px; --topbar-sub-h: 44px; }
+/* With row 2, the header is higher. The sticky sidebar, the table of contents, the anchor scroll padding,
+   .docs-shell and .frame-page read --topbar-h, so each one follows. */
+html:has(.topbar-two) { --topbar-h: calc(var(--topbar-row-h) + var(--topbar-sub-h)); }
+/* The same value without :has(): the docs grid is a sibling of the header, so the sidebar and the
+   "On this page" list sit below row 2 in any browser. The header itself sets its two-row height below. */
+.topbar-two ~ .docs-shell { --topbar-h: calc(var(--topbar-row-h) + var(--topbar-sub-h)); }
+/* Without :has(), the scroll padding of the page stays at one row. Each anchor target adds the height of row 2. */
+@supports not selector(:has(a)) {
+  .topbar-two ~ .docs-shell [id] { scroll-margin-top: var(--topbar-sub-h); }
+}
+
+.topbar { position: sticky; top: 0; z-index: 10; height: var(--topbar-h); display: flex; flex-direction: column;
+  background: var(--glass-bar); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--glass-rim); box-shadow: var(--shine), 0 10px 30px -24px var(--glass-rim); }
+.topbar-two { height: calc(var(--topbar-row-h) + var(--topbar-sub-h)); }
+.topbar-row { display: flex; align-items: center; gap: 1.5rem; padding: 0 1.25rem; min-width: 0; flex: none; }
+.topbar-main { height: var(--topbar-row-h); }
+.topbar-two .topbar-main { border-bottom: 1px solid var(--hairline); }
+.topbar-sub { height: var(--topbar-sub-h); gap: 0.25rem; }
+
+/* The logo: the TDS mark (a pill with the letters cut out) and the wordmark, both in the accent colour. */
+.brand { flex: none; display: flex; align-items: center; gap: 9px; color: var(--accent); font-family: var(--font-display);
+  font-size: 17px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; border-radius: 8px; }
+.brand:hover { text-decoration: none; }
+.brand-mark { flex: none; width: 42.25px; height: 26px; }
+.brand-word { font-weight: 400; }
+.brand-word-strong { font-weight: 700; }
+
+/* The links of both rows: pills in a row that scrolls when it is too long.
+   A scroll box clips at all four edges. The padding of 4 px holds the focus ring (2 px with an offset of 2 px),
+   and the negative margin keeps the place of the links. */
+.topnav { display: flex; gap: 0.25rem; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; font-size: 0.87rem;
+  padding: 4px; margin: -4px; }
+.topbar-sub .topnav { font-size: 0.84rem; }
+.topnav a { flex: none; white-space: nowrap; color: var(--text-soft); padding: 0.3rem 0.75rem; border-radius: 999px; font-weight: 500;
+  line-height: 1.4; border: 1px solid transparent; }
+.topnav a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); text-decoration: none; }
+.topnav a.active { color: var(--link); font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: var(--shine); }
+/* The site links of row 1 (components/SiteNav.tsx). The wrapper holds the row, the "More" list and the measure row.
+   With a "More" button, the row holds only links that fit whole, so it does not scroll. */
+.topnav-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
+.topnav-split { overflow: hidden; align-items: center; }
+/* A very narrow row can be too small for the current site and the button. The link then shortens with an ellipsis,
+   and the button stays whole. Row 2 shows the full name of the site. */
+.topnav-split a { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.topnav-more { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-weight: 500; line-height: 1.4;
+  white-space: nowrap; color: var(--text-soft); padding: 0.3rem 0.7rem 0.3rem 0.75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--hairline); background: color-mix(in srgb, var(--accent) 6%, transparent); box-shadow: var(--shine); }
+.topnav-more:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.topnav-more.open { color: var(--link); border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.topnav-more.open svg { transform: rotate(180deg); }
+.topnav-menu { position: absolute; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 0.35rem; list-style: none;
+  min-width: 196px; max-width: min(320px, 90vw); display: flex; flex-direction: column; gap: 2px; border-radius: 14px;
+  background: var(--sheen), var(--glass-bar-solid); border: 1px solid var(--glass-edge); box-shadow: var(--shine), var(--lift); }
+.topnav-menu[hidden] { display: none; }
+.topnav-menu a { display: block; padding: 0.4rem 0.75rem; border-radius: 10px; color: var(--text); font-size: 0.87rem;
+  font-weight: 500; border: 1px solid transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topnav-menu a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--link); text-decoration: none; }
+.topnav-menu a.active { color: var(--link); font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* An app link (Knowledge) below the sites: a line sets it apart. */
+.topnav-menu-app { margin-top: 3px; padding-top: 5px; border-top: 1px solid var(--hairline); }
+/* The measure row: a hidden copy of each link and of the button, with the same font and padding. Only its widths are read. */
+.topnav-measure { position: absolute; left: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none;
+  display: flex; gap: 0.25rem; white-space: nowrap; font-size: 0.87rem; }
+.topnav-measure > span:not(.topnav-more) { flex: none; padding: 0.3rem 0.75rem; font-weight: 500; line-height: 1.4; border: 1px solid transparent; }
+.topnav-measure > span.active { font-weight: 600; }
+/* The name of the current site, in front of its sections. */
+.topbar-site { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--muted); font-size: 0.84rem; font-weight: 600; padding-right: 0.5rem; }
+
+@media (max-width: 800px) {
+  .topbar-row { gap: 0.75rem; padding: 0 0.75rem; }
+  .topbar-sub { gap: 0.25rem; }
+}
+/* A phone: the mark without the wordmark. The row shows the current site and the "More" button. */
+@media (max-width: 640px) {
+  .brand-word { display: none; }
+}
+/* Forced colours: the logo takes the link colour of the system, so the mark and the wordmark stay visible. */
+@media (forced-colors: active) {
+  .brand { color: LinkText; }
+  .brand-mark { forced-color-adjust: none; color: LinkText; }
+  .topnav a.active { border-color: Highlight; }
+  .topnav-more, .topnav-menu { border-color: CanvasText; }
+}

@@ -1,0 +1,64 @@
+/* The home page: a short hero, then one glass card for each project of the registry. It reads the tokens of globals.css. */
+
+.home-hero { margin: 1rem 0 2.25rem; }
+.home-hero h1 { margin: 0 0 0.5rem; }
+.home-lead { margin: 0; max-width: 64ch; font-size: 1.15rem; line-height: 1.6; color: var(--text-soft); overflow-wrap: anywhere; }
+
+/* Two or three cards in a row at a desktop width, one at a phone width. */
+.home-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+/* A card: the row name, the title (the link to the landing page), the first paragraph, then the section links. */
+.home-card { position: relative; display: flex; flex-direction: column; padding: 1.3rem 1.4rem 1.1rem; border-radius: var(--r-card);
+  background: var(--sheen), var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge); box-shadow: var(--shine), var(--lift); }
+.home-card:hover { border-color: color-mix(in srgb, var(--accent) 34%, var(--glass-edge));
+  background: linear-gradient(0deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent), var(--sheen), var(--glass); }
+
+.home-card-name { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+.home-card-name code { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.01em; }
+/* The bead: the sign of one project. */
+.home-card-bead { flex: none; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffffd9 0 14%, transparent 42%), linear-gradient(140deg, var(--accent), var(--deep-line) 55%, var(--link));
+  box-shadow: inset 0 -1px 2px #1b0f3a40, 0 2px 6px -2px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* The logo of the product (components/ProductLogo.tsx). The bead stays for a site with no logo. */
+.home-card-logo { flex: none; width: 26px; height: 26px; }
+span.home-card-logo { overflow: hidden; }
+.home-card-logo > svg { display: block; width: 100%; height: 100%; }
+.home-card-logo-wide { width: 42.25px; }
+.logo-tds { color: var(--accent); }
+
+.home-card-title { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.015em; }
+.home-card-title a { color: var(--text); }
+.home-card-title a:hover { color: var(--link); text-decoration: none; }
+/* The whole card area takes the click of the title link. The section links sit above it. */
+.home-card-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.home-card-title a:focus-visible { outline: none; }
+.home-card-title a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-card); }
+
+/* The description sits above the title link too, so that a reader can select its text. */
+.home-card-text { position: relative; z-index: 1; margin: 0 0 1rem; font-size: 0.97rem; line-height: 1.6; color: var(--text-soft); }
+
+.home-card-sections { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto;
+  padding-top: 0.85rem; border-top: 1px solid var(--hairline); }
+.home-card-sections a { font-size: 0.85rem; font-weight: 550; color: var(--link); padding: 0.15rem 0.7rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.home-card-sections a:hover { text-decoration: none; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+/* The registry link: one quiet line at the end of the page. */
+.home-foot { margin: 2.5rem 0 0; font-size: 0.88rem; color: var(--muted); }
+
+/* Motion: a hover lifts the card a little. With a request for less motion, nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-card { transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+  .home-card:hover { transform: translateY(-3px); }
+  .home-card-sections a { transition: background-color 160ms ease; }
+}
+
+@media (max-width: 600px) {
+  .home-hero { margin-bottom: 1.5rem; }
+  .home-lead { font-size: 1.05rem; }
+  .home-card { padding: 1.1rem 1.15rem 1rem; }
+  .home-card-title { font-size: 1.4rem; }
+}

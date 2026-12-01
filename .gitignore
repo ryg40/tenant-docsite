@@ -1,0 +1,17 @@
+# Session files and tools: never tracked.
+.local/
+node_modules/
+
+# Local state and secrets: never tracked.
+.env
+.env.*
+!.env.example
+data/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*

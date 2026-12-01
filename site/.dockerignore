@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.*
+data
+docs-base
+logos
+scripts
+Dockerfile
+compose.yaml
+README.md

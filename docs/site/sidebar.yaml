@@ -1,0 +1,7 @@
+# docs/site/sidebar.yaml: the reading order; previous and next follow it.
+- section: Blog
+  pages:
+    - title: Blog
+      path: blog/index.md
+    - title: Introducing the docsite skills
+      path: blog/2026/11/03/introducing-the-docsite-skills.md

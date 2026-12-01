@@ -1,0 +1,5 @@
+# Build output of Next.js: never tracked.
+.next/
+*.tsbuildinfo
+# Local docs base copy from the quick start: never tracked.
+docs-base/

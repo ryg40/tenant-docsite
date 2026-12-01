@@ -1,0 +1,15 @@
+{
+  "name": "tenant-docsite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MDX compile check for the docsite skills",
+  "scripts": {
+    "mdx-check": "node scripts/mdx-check.mjs"
+  },
+  "dependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "remark-frontmatter": "5.0.0",
+    "remark-gfm": "4.0.1"
+  }
+}

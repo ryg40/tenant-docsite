@@ -1,0 +1,58 @@
+# The docs site stack: the site and its Postgres. LAN only: no proxy network, no external network.
+name: tenant-docsite
+
+services:
+  site:
+    build:
+      context: .
+      # The label org.opencontainers.image.revision. Unset: unknown. See README.md.
+      args:
+        IMAGE_REVISION: ${IMAGE_REVISION:-unknown}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DOCS_BASE: /docs
+      LOGO_DIR: /logos
+      PGHOST: postgres
+      PGUSER: docsite
+      PGDATABASE: docsite
+      PGPASSWORD: ${POSTGRES_PASSWORD?set POSTGRES_PASSWORD in .env}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER?set BASIC_AUTH_USER in .env}
+      BASIC_AUTH_PASSWORD: ${BASIC_AUTH_PASSWORD?set BASIC_AUTH_PASSWORD in .env}
+      REGISTRY_SEED_FOLDER: ${REGISTRY_SEED_FOLDER:-tenant-docsite/docs/site}
+      REGISTRY_SEED_BRANCH: ${REGISTRY_SEED_BRANCH:-}
+      SITE_ORDER: ${SITE_ORDER:-}
+      SITE_LEAD: ${SITE_LEAD:-}
+      # The switch of the Knowledge iframe: on or off. Off is the default.
+      OPENKNOWLEDGE_FRAME: ${OPENKNOWLEDGE_FRAME:-off}
+      OPENKNOWLEDGE_URL: ${OPENKNOWLEDGE_URL:-}
+    ports:
+      - "${SITE_BIND:?set SITE_BIND in .env}:${SITE_PORT:?set SITE_PORT in .env}:3000"
+    volumes:
+      - ${DOCS_BASE_HOST:?set DOCS_BASE_HOST in .env}:/docs:ro
+      - ${LOGO_DIR_HOST:-./logos}:/logos:ro
+
+  postgres:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: docsite
+      POSTGRES_DB: docsite
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ${POSTGRES_DATA_HOST:?set POSTGRES_DATA_HOST in .env}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docsite -d docsite"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # No ports: Postgres is reachable only from the site on the stack network.

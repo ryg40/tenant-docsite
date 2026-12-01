@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuse a commit when the staged files hold a secret or a host value.
+set -u
+root=$(git rev-parse --show-toplevel) || exit 1
+sh "$root/scripts/secret-scan.sh" staged || {
+  echo "pre-commit: commit refused (secret scan). Remove the secret from the staged files." >&2
+  exit 1
+}
+python3 -I -B "$root/scripts/host_check.py" >&2 || {
+  echo "pre-commit: commit refused (host value in a staged file). Remove it, then stage the file again." >&2
+  exit 1
+}

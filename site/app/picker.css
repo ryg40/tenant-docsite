@@ -1,0 +1,57 @@
+/* The theme controls of the header: the palette picker next to the dark mode toggle. Own code.
+   The picker is a native select. A browser with the customizable select (appearance: base-select) shows its list
+   as a glass panel. Another browser shows its own list. Not verified: Safari and Firefox. */
+
+.theme-controls { flex: none; display: flex; align-items: center; gap: 0.5rem; }
+/* The wrapper of the select. It draws the swatch of the compact form (see the phone rules below). */
+.palette-pick { flex: none; position: relative; display: inline-flex; }
+
+/* The picker has the form of the search button: a glass pill of the toggle height. */
+.palette-select { flex: none; height: 36px; padding: 0 0.7rem 0 0.85rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--text-soft);
+  background: var(--sheen), var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge); box-shadow: var(--shine), var(--lift-sm); }
+.palette-select:hover { color: var(--link); }
+.palette-select option { color: var(--text); background-color: var(--bg); }
+
+@supports (appearance: base-select) {
+  .palette-select, .palette-select::picker(select) { appearance: base-select; }
+  .palette-select { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .palette-select::picker-icon { color: var(--muted); font-size: 0.8em; }
+  .palette-select::picker(select) { margin-top: 6px; padding: 0.3rem; min-width: 9rem; color: var(--text);
+    background: var(--sheen), var(--glass-bar); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-edge); border-radius: 14px; box-shadow: var(--shine), var(--lift); }
+  .palette-select option { gap: 0.5rem; padding: 0.35rem 0.7rem; border-radius: 10px; color: var(--text); background: transparent; }
+  .palette-select option:hover, .palette-select option:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); outline: none; }
+  .palette-select option:checked { color: var(--link); font-weight: 600; }
+  .palette-select option::checkmark { color: var(--link); }
+}
+
+/* At 800 px and less, the header gap is 0.75rem and the search button takes it back with a negative margin.
+   A small margin keeps the picker apart from the search button. */
+@media (max-width: 800px) {
+  .theme-controls { margin-left: 0.4rem; }
+}
+/* A phone: the compact form, so that the header keeps room for the site links.
+   The picker is a round button of the toggle size with a swatch of the current palette. Its text is transparent,
+   so its name stays "Colour palette" and its list keeps the full names. The swatch reads the root attribute,
+   so it is right before React runs. */
+@media (max-width: 640px) {
+  .theme-controls { gap: 0.35rem; }
+  .palette-select, .palette-select:hover { width: 36px; min-width: 0; padding: 0; overflow: hidden; color: transparent; }
+  .palette-select::picker-icon { display: none; }
+  .palette-pick::before { content: ""; position: absolute; z-index: 1; top: 50%; left: 50%; width: 16px; height: 16px;
+    margin: -8px 0 0 -8px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 0 1px var(--hairline);
+    background: conic-gradient(from 225deg, #7448d4 0 50%, #c3abff 0); }
+  :root[data-palette="torch"] .palette-pick::before { background: conic-gradient(from 225deg, #06748c 0 50%, #ffd000 0); }
+}
+/* Forced colours on a phone: the compact picker keeps its swatch and a system frame, not its clipped text. */
+@media (max-width: 640px) and (forced-colors: active) {
+  .palette-select { forced-color-adjust: none; color: transparent; background: Canvas; border-color: ButtonText; }
+  .palette-select option { forced-color-adjust: none; color: CanvasText; background: Canvas; }
+  .palette-pick::before { forced-color-adjust: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .palette-select { transition: color 160ms ease; }
+}
